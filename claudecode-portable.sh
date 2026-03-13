@@ -19,10 +19,10 @@ _use_color() {
     [[ -z "${NO_COLOR:-}" ]] && [[ -t 1 ]]
 }
 
-info()    { if _use_color; then printf '\033[1;34m[INFO]\033[0m %s\n' "$*";    else printf '[INFO] %s\n' "$*";    fi; }
+info()    { if _use_color; then printf '\033[1;34m[INFO]\033[0m %s\n' "$*" >&2; else printf '[INFO] %s\n' "$*" >&2; fi; }
 warn()    { if _use_color; then printf '\033[1;33m[WARN]\033[0m %s\n' "$*" >&2; else printf '[WARN] %s\n' "$*" >&2; fi; }
 error()   { if _use_color; then printf '\033[1;31m[ERROR]\033[0m %s\n' "$*" >&2; else printf '[ERROR] %s\n' "$*" >&2; fi; }
-success() { if _use_color; then printf '\033[1;32m[OK]\033[0m %s\n' "$*";     else printf '[OK] %s\n' "$*";     fi; }
+success() { if _use_color; then printf '\033[1;32m[OK]\033[0m %s\n' "$*" >&2; else printf '[OK] %s\n' "$*" >&2; fi; }
 
 die() { error "$@"; exit 1; }
 
