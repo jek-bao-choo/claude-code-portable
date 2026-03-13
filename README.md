@@ -1,6 +1,10 @@
 # claudecode-portable.sh
 
-Zero-install, zero-pollution portable wrapper for Claude Code. Downloads and runs Claude Code entirely from a local folder — nothing touches your host system.
+Zero-install, zero-pollution portable wrapper for Claude Code. Runs Claude Code via `npx` entirely from a local folder — nothing touches your host system.
+
+## Prerequisites
+
+- **Node.js >= 18** and **npx** must be available on PATH.
 
 ## Quick Start
 
@@ -50,9 +54,9 @@ read -rs ANTHROPIC_API_KEY && ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" ./claudecod
 | Flag | Description |
 |---|---|
 | `--help`, `-h` | Show help message |
-| `--status` | Show installed version, paths, and environment info |
-| `--update` | Force re-download of the Claude Code binary |
-| `--version VER` | Pin and download a specific version |
+| `--status` | Show node version, npx cache status, and environment paths |
+| `--update` | Clear npx cache for Claude Code and re-download on next run |
+| `--version VER` | Pin a specific npm version |
 
 Arguments after `--` are passed through to Claude Code:
 
@@ -65,10 +69,6 @@ Arguments after `--` are passed through to Claude Code:
 ```
 claudecode-portable/
 ├── claudecode-portable.sh    # The wrapper script
-├── bin/
-│   ├── claude-<ver>-<platform>   # Downloaded binary
-│   ├── claude-current            # Symlink → active binary
-│   └── .current-version         # Installed version marker
 └── claude_env/               # Sandboxed HOME directory
     ├── .claude/              # Claude Code config
     ├── .config/
