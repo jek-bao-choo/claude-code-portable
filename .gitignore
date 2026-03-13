@@ -1,0 +1,12 @@
+# Runtime directories created by the script
+bin/
+claude_env/
+
+# Sensitive files
+.env
+*.pem
+*.key
+
+# OS junk
+.DS_Store
+Thumbs.db
